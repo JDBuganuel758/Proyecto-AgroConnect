@@ -3,24 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Acceso y Registro | UniJob</title>
-    <meta name="description" content="Inicia sesión o regístrate en UniJob como estudiante o empresa para acceder a ofertas y talentos.">
+    <title>Acceso y Registro | AgroConnect</title>
+    <meta name="description" content="Inicia sesión o regístrate en AgroConnect como productor o proveedor para acceder a tecnología y soluciones para el campo.">
     <link rel="stylesheet" href="style1.css">
-
     <link rel="stylesheet" href="style2.css"> 
 </head>
 <body class="login-body">
     
     <header class="header login-header">
-        <a href="index.html" class="header-logo">UniJob</a> 
+        <a href="index.html" class="header-logo">AgroConnect</a> 
     </header>
 
     <main class="login-main">
         <div class="login-container">
             
             <div class="login-rol-selector">
-                <button class="btn-rol active" data-rol="estudiante">🎓 Soy Estudiante</button>
-                <button class="btn-rol" data-rol="empresa">💼 Soy Empresa</button>
+                <button class="btn-rol active" data-rol="productor">🚜 Soy Productor</button>
+                <button class="btn-rol" data-rol="proveedor">🛰️ Soy Proveedor</button>
             </div>
             
             <div class="login-tabs">
@@ -28,43 +27,59 @@
                 <button class="btn-tab" data-tab="register">Registrarse</button>
             </div>
 
-            <form id="form-login-estudiante" class="login-form active" data-rol="estudiante" data-tab="login">
-                <h2 class="registro-titulo">Acceso Estudiante</h2>
-                <input type="email" placeholder="Correo electrónico universitario" required>
+            <form id="form-login-productor" class="login-form active" data-rol="productor" data-tab="login">
+                <h2 class="registro-titulo">Acceso Productor</h2>
+                <input type="email" placeholder="Correo electrónico" required>
                 <input type="password" placeholder="Contraseña" required>
-                <button type="submit" class="btn-submit cta-principal">Entrar a UniJob</button>
+                <button type="submit" class="btn-submit cta-principal">Entrar a AgroConnect</button>
                 <a href="#" class="link-forgot-password">¿Olvidaste tu contraseña?</a>
                 <p class="social-text">O continúa con</p>
-                <div class="social-login"><button class="btn-social">Google</button><button class="btn-social">LinkedIn</button></div>
+                <div class="social-login">
+                    <button class="btn-social">Google</button>
+                    <button class="btn-social">LinkedIn</button>
+                </div>
             </form>
 
-            <form id="form-register-estudiante" class="login-form" data-rol="estudiante" data-tab="register">
-                <h2 class="registro-titulo">Registro Estudiante</h2>
-                <p class="registro-subtitulo">Completa tus datos para empezar a buscar tu primera oportunidad laboral.</p>
+            <form id="form-register-productor" class="login-form" data-rol="productor" data-tab="register">
+                <h2 class="registro-titulo">Registro Productor</h2>
+                <p class="registro-subtitulo">Únete para digitalizar tu producción y conectar con expertos.</p>
                 <input type="text" placeholder="Nombre completo" required>
-                <input type="email" placeholder="Correo electrónico universitario" required>
+                <input type="email" placeholder="Correo electrónico" required>
                 <input type="password" placeholder="Crear contraseña" required>
                 <input type="password" placeholder="Confirmar contraseña" required>
-                <select required><option value="">Selecciona tu universidad</option></select>
-                <select required><option value="">Selecciona tu carrera/área</option></select>
-                <button type="submit" class="btn-submit cta-principal">Crear Cuenta y Continuar</button>
+                <input type="text" placeholder="Ubicación de la finca/predio" required>
+                <select required>
+                    <option value="">Principal tipo de cultivo</option>
+                    <option value="cereales">Cereales y Granos</option>
+                    <option value="frutales">Frutales</option>
+                    <option value="hortalizas">Hortalizas</option>
+                    <option value="otro">Otro</option>
+                </select>
+                <button type="submit" class="btn-submit cta-principal">Crear Cuenta y Empezar</button>
                 <p class="terms-text">Al registrarte, aceptas nuestros <a href="terminos.html">Términos y Condiciones</a>.</p>
             </form>
 
-            <form id="form-login-empresa" class="login-form" data-rol="empresa" data-tab="login">
-                <h2 class="registro-titulo">Acceso Empresas</h2>
-                <input type="email" placeholder="Correo del administrador" required>
+            <form id="form-login-proveedor" class="login-form" data-rol="proveedor" data-tab="login">
+                <h2 class="registro-titulo">Acceso Proveedores</h2>
+                <input type="email" placeholder="Correo corporativo" required>
                 <input type="password" placeholder="Contraseña" required>
-                <button type="submit" class="btn-submit cta-principal">Entrar a la Plataforma</button>
+                <button type="submit" class="btn-submit cta-principal">Entrar al Panel Técnico</button>
                 <a href="#" class="link-forgot-password">¿Olvidaste tu contraseña?</a>
             </form>
             
-            <form id="form-register-empresa" class="login-form" data-rol="empresa" data-tab="register">
-                <h2 class="registro-titulo">Registro Empresa</h2>
-                <input type="text" placeholder="Nombre de la empresa" required>
-                <input type="text" placeholder="Correo de contacto (corporativo)" required>
+            <form id="form-register-proveedor" class="login-form" data-rol="proveedor" data-tab="register">
+                <h2 class="registro-titulo">Registro Proveedor AgTech</h2>
+                <input type="text" placeholder="Nombre de la empresa / Organización" required>
+                <input type="text" placeholder="RUC / Identificación Fiscal" required>
+                <input type="email" placeholder="Correo de contacto corporativo" required>
                 <input type="password" placeholder="Crear contraseña" required>
-                <input type="password" placeholder="Confirmar contraseña" required>
+                <select required>
+                    <option value="">Especialidad / Categoría</option>
+                    <option value="maquinaria">Maquinaria y Equipos</option>
+                    <option value="software">Software y Sensores (IoT)</option>
+                    <option value="insumos">Insumos Biológicos</option>
+                    <option value="asesoria">Asesoría Técnica</option>
+                </select>
                 <button type="submit" class="btn-submit cta-principal">Registrar Empresa</button>
                 <p class="terms-text">Al registrarte, aceptas nuestros <a href="terminos.html">Términos y Condiciones</a>.</p>
             </form>

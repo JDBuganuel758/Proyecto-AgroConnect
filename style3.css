@@ -1,42 +1,42 @@
 /* ================================================= */
-/* 1. LAYOUT PRINCIPAL DE EMPRESAS                   */
+/* 1. LAYOUT PRINCIPAL DE PRODUCTORES 🌿           */
 /* ================================================= */
 
-/* La sección principal utiliza la misma estructura de tarjeta que la Home */
 .seccion-principal-empresas {
-    /* No necesitamos redefinir .presentacion, usa la definición de style.css */
-    /* Usamos el contenedor principal para asegurar que el estilo se aplica */
+    /* Mantiene la coherencia con el contenedor de AgroConnect */
     max-width: 1200px; 
     margin: 2rem auto;
 }
 
 /* Redefinición de botones específicos para esta página */
 .cta-principal {
-    background-color: var(--color-accion-linkedin);
+    background-color: var(--color-detalle-hoja); /* Verde Vibrante */
     color: var(--color-texto-claro) !important;
-    border-color: var(--color-accion-linkedin);
+    border-color: var(--color-detalle-hoja);
 }
 .cta-principal:hover {
-    background-color: #005f99;
+    background-color: var(--color-principal-marca); /* Verde Oliva Profundo */
+    border-color: var(--color-principal-marca);
 }
 
 .cta-secundario {
     background-color: var(--color-fondo-base);
-    color: var(--color-accion-linkedin) !important;
-    border-color: var(--color-accion-linkedin);
+    color: var(--color-accion-agro) !important; /* Azul Tecnológico */
+    border: 2px solid var(--color-accion-agro);
 }
 .cta-secundario:hover {
     background-color: var(--color-fondo-alternativo); 
 }
 
 /* ================================================= */
-/* 2. SECCIÓN DE PLANES Y PRECIOS                    */
+/* 2. SECCIÓN DE PLANES Y PRECIOS (Fondo Fuerte) 🚜  */
 /* ================================================= */
 .seccion-fuerte {
-    background-color: var(--color-principal-marca); /* Fondo Azul Marino para contraste */
+    background-color: var(--color-principal-marca); /* Fondo Verde Oliva Profundo */
     color: var(--color-texto-claro);
-    padding: 4% 10%;
+    padding: 5% 10%;
     text-align: center;
+    border-radius: 0.5rem;
 }
 
 .planes-titulo {
@@ -48,13 +48,14 @@
 
 .planes-subtitulo {
     font-size: 1.1rem;
-    color: #DDDDDD; 
+    color: #E0E4DC; /* Gris verdoso muy claro */
     margin-bottom: 2.5rem;
 }
 
 .planes-grid {
     display: flex;
     justify-content: center;
+    align-items: stretch;
     gap: 2rem;
     max-width: 1000px;
     margin: 0 auto;
@@ -64,16 +65,33 @@
     flex: 1;
     background-color: var(--color-fondo-base);
     color: var(--color-texto-oscuro);
-    padding: 2rem;
-    border-radius: 0.5rem;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    padding: 2.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
     display: flex;
     flex-direction: column;
+    transition: transform 0.3s ease;
 }
 
 .plan-destacado {
-    border: 3px solid var(--color-accion-linkedin); 
-    transform: scale(1.03); 
+    border: 3px solid var(--color-detalle-hoja); /* Resaltado en Verde Hoja */
+    transform: scale(1.05); 
+    position: relative;
+}
+
+/* Etiqueta de 'Recomendado' para el plan destacado */
+.plan-destacado::after {
+    content: "MÁS POPULAR";
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--color-detalle-hoja);
+    color: white;
+    padding: 0.3rem 1rem;
+    border-radius: 2rem;
+    font-size: 0.75rem;
+    font-weight: 800;
 }
 
 .plan-card h3 {
@@ -84,9 +102,9 @@
 }
 
 .precio {
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: var(--color-accion-linkedin);
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: var(--color-detalle-hoja);
     margin-bottom: 1.5rem;
 }
 
@@ -99,23 +117,43 @@
 }
 
 .plan-card ul li {
-    padding: 0.5rem 0;
-    border-bottom: 1px dashed var(--color-borde-suave);
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--color-borde-suave);
+    font-size: 0.95rem;
+}
+
+/* Iconos de check para la lista */
+.plan-card ul li::before {
+    content: "✓";
+    margin-right: 10px;
+    color: var(--color-detalle-hoja);
+    font-weight: bold;
 }
 
 .btn-plan {
     margin-top: auto; 
-    padding: 0.8rem 1.5rem;
+    padding: 1rem 1.5rem;
     font-size: 1.1rem;
-    border-radius: 2rem;
-    font-weight: 600;
+    border-radius: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    transition: all 0.3s ease;
 }
 
 /* ================================================= */
-/* 3. RESPONSIVIDAD ESPECÍFICA                       */
+/* 3. RESPONSIVIDAD ESPECÍFICA                     */
 /* ================================================= */
-@media(max-width: 800px) {
+@media(max-width: 850px) {
     .planes-grid {
         flex-direction: column;
+        align-items: center;
+    }
+    .plan-card {
+        width: 100%;
+        max-width: 400px;
+    }
+    .plan-destacado {
+        transform: scale(1);
+        margin: 1.5rem 0;
     }
 }

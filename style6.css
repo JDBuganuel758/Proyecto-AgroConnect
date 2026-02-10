@@ -1,143 +1,159 @@
 /* ================================================= */
-/* ESTILOS ESPECÍFICOS PARA LOGIN Y REGISTRO (style6.css) */
-/* Este archivo ASUME que style1.css ya fue cargado con todas las variables y estilos base */
+/* ESTILOS ESPECÍFICOS PARA EL CHECKOUT (style6.css) */
+/* Basado en la identidad de AgroConnect 🌿         */
 /* ================================================= */
 
-/* 1. LAYOUT PRINCIPAL DE LOGIN (Centrado) */
-.login-main {
-    flex-grow: 1; /* Permite que ocupe todo el espacio restante verticalmente */
-    display: flex; 
-    justify-content: center; /* Centrado horizontal */
-    align-items: center; /* Centrado vertical */
-    padding: 2rem 5%;
+.checkout-container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 5%;
 }
 
-/* 2. ESTILO DE LA TARJETA BLANCA Y CONTENEDOR */
-.login-container {
-    width: 100%;
-    max-width: 450px; 
-    background-color: var(--color-fondo-base); /* Fondo blanco */
-    border-radius: 0.75rem;
-    padding: 2.5rem;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    border: 1px solid var(--color-borde-suave);
-}
-
-/* 3. VISIBILIDAD Y ESTILO DE FORMULARIOS */
-.login-form {
-    display: none; /* CLAVE: Oculta todos por defecto */
-    flex-direction: column;
-    gap: 1rem;
-}
-.login-form.active {
-    display: flex; /* CLAVE: Muestra el formulario activo */
-}
-
-/* 4. ESTILOS DE TÍTULOS Y SUBTÍTULOS */
-.registro-titulo {
+.checkout-titulo {
     font-family: var(--fuente-krona);
-    font-size: 1.5rem;
+    font-size: 2rem;
     color: var(--color-principal-marca);
     text-align: center;
-    margin-bottom: 0.5rem;
-}
-.registro-subtitulo {
-    font-size: 1rem;
-    color: #666;
-    text-align: center;
-    margin-bottom: 2rem;
+    margin-bottom: 2.5rem;
 }
 
-/* 5. ESTILO DE INPUTS Y SELECTORES (Ancho completo) */
-.login-form input, 
-.login-form select {
-    width: 100%; /* CLAVE: Ocupa todo el ancho */
-    box-sizing: border-box; 
-    padding: 0.8rem;
-    border: 1px solid var(--color-borde-suave);
-    border-radius: 0.3rem;
-    font-size: 1rem;
-    color: var(--color-texto-oscuro);
+/* 1. GRID DE CHECKOUT */
+.checkout-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+/* 2. TARJETAS DE CHECKOUT */
+.checkout-card {
     background-color: var(--color-fondo-base);
-}
-
-/* 6. ESTILOS DE BOTONES DE ROL Y PESTAÑA (Tabs) */
-.login-rol-selector {
-    display: flex; 
-    justify-content: center; 
-    margin-bottom: 1.5rem; 
+    padding: 2rem;
+    border-radius: 1rem;
     border: 1px solid var(--color-borde-suave);
-    border-radius: 2rem; 
-    overflow: hidden;
-}
-.login-tabs {
-    display: flex; 
-    justify-content: center; 
-    margin-bottom: 1.5rem; 
-    border-bottom: 1px solid var(--color-borde-suave);
-}
-.btn-rol, .btn-tab {
-    flex: 1; 
-    background: none; 
-    border: none; 
-    padding: 0.7rem; 
-    cursor: pointer;
-    font-size: 0.95rem; 
-    font-weight: 600; 
-    color: var(--color-texto-oscuro);
-    transition: all 0.3s ease;
-}
-.btn-rol.active {
-    background-color: var(--color-principal-marca); 
-    color: var(--color-texto-claro);
-    border: 1px solid var(--color-principal-marca);
-}
-.btn-tab.active {
-    color: var(--color-accion-linkedin); 
-    border-bottom: 2px solid var(--color-accion-linkedin);
-    margin-bottom: -1px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 1.5rem;
 }
 
-/* 7. OTROS ESTILOS DEL FORMULARIO */
+.checkout-card h2 {
+    font-size: 1.25rem;
+    color: var(--color-principal-marca);
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--color-fondo-alternativo);
+    padding-bottom: 0.5rem;
+}
 
-.btn-submit { /* Botón principal de submit */
-    padding: 0.8rem;
-    border-radius: 2rem;
+/* 3. RESUMEN DEL PEDIDO */
+.item-resumen {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.item-resumen.total {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--color-fondo-alternativo);
+    font-size: 1.2rem;
     font-weight: 700;
-    margin-top: 0.5rem;
-    cursor: pointer;
-    width: 100%;
+    color: var(--color-principal-marca);
 }
-.link-forgot-password {
-    text-align: center;
+
+.precio-item {
+    color: var(--color-detalle-hoja); /* Verde vibrante para el precio */
+}
+
+/* 4. FORMULARIO DE PAGO */
+.nota-pago {
     font-size: 0.9rem;
-    color: var(--color-accion-linkedin);
-    text-decoration: none;
-    margin-top: 0.5rem;
-    display: block;
+    color: #666;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
 }
-.social-login {
+
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+.form-group-inline {
     display: flex;
     gap: 1rem;
+    margin-bottom: 1.2rem;
 }
-.btn-social {
-    flex: 1;
-    padding: 0.8rem;
-    border: 1px solid var(--color-borde-suave);
+
+.checkout-card input {
+    width: 100%;
+    padding: 0.9rem;
+    border: 1px solid #D1D5DB;
     border-radius: 0.5rem;
-    background-color: var(--color-fondo-base);
-    color: var(--color-texto-oscuro);
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.checkout-card input:focus {
+    outline: none;
+    border-color: var(--color-accion-agro); /* Azul tecnológico en focus */
+    box-shadow: 0 0 0 3px rgba(93, 154, 211, 0.1);
+}
+
+/* 5. SECCIÓN DE CONFIRMACIÓN (LATERAL) */
+.confirmacion-card {
+    border: 2px solid var(--color-detalle-hoja);
+    background-color: #F9FBF9;
+}
+
+.confirmacion-card h3 {
+    color: var(--color-principal-marca);
+    margin-bottom: 1rem;
+}
+
+.lista-confirmacion {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0;
+}
+
+.lista-confirmacion li {
+    padding: 0.5rem 0;
     font-size: 0.95rem;
-    font-weight: 500;
+    color: #444;
+}
+
+.btn-finalizar-pago {
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--color-detalle-hoja);
+    color: white;
+    border: none;
+    border-radius: 3rem;
+    font-size: 1.1rem;
+    font-weight: 700;
     cursor: pointer;
-    transition: background-color 0.3s ease;
+    transition: transform 0.2s, background-color 0.3s;
 }
-.btn-social:hover {
-    background-color: var(--color-fondo-alternativo);
+
+.btn-finalizar-pago:hover {
+    background-color: var(--color-principal-marca);
+    transform: translateY(-2px);
 }
-.terms-text {
-    font-size: 0.85rem;
-    color: var(--color-texto-gris);
+
+.seguridad-texto {
+    font-size: 0.8rem;
+    color: #888;
     text-align: center;
-    margin-top: 1.5rem;
+    margin-top: 1rem;
+}
+
+/* 6. RESPONSIVIDAD */
+@media (max-width: 850px) {
+    .checkout-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .checkout-confirmacion {
+        order: -1; /* Muestra el resumen/pago arriba en móviles si lo deseas */
+    }
 }

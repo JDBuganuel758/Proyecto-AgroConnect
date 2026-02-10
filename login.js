@@ -6,16 +6,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const urlParams = new URLSearchParams(window.location.search);
     const action = urlParams.get('action');
 
-    // Valores por defecto: Estudiante y Login
-    let initialRol = 'estudiante'; 
+    // Valores por defecto: Productor y Login
+    let initialRol = 'productor'; 
     let initialTab = 'login';      
 
     // Verifica el parámetro de la URL para inicializar el formulario correcto
-    if (action === 'register_empresa') {
-        initialRol = 'empresa';
+    if (action === 'register_proveedor') {
+        initialRol = 'proveedor';
         initialTab = 'register';
-    } else if (action === 'register_estudiante') {
-        initialRol = 'estudiante';
+    } else if (action === 'register_productor') {
+        initialRol = 'productor';
         initialTab = 'register';
     }
 
@@ -29,8 +29,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /**
      * Muestra el formulario correcto según el rol y la pestaña activa.
-     * @param {string} rol - 'estudiante' o 'empresa'.
-     * @param {string} tab - 'login' o 'register'.
      */
     const mostrarFormulario = (rol, tab) => {
         allForms.forEach(form => {
@@ -49,14 +47,12 @@ document.addEventListener('DOMContentLoaded', () => {
      * Actualiza la clase 'active' en los botones de la interfaz (Visual).
      */
     const updateInterface = (rol, tab) => {
-        // Actualiza botones de Rol
         rolButtons.forEach(b => {
             b.classList.remove('active');
             if (b.getAttribute('data-rol') === rol) {
                 b.classList.add('active');
             }
         });
-        // Actualiza botones de Tab
         tabButtons.forEach(b => {
             b.classList.remove('active');
             if (b.getAttribute('data-tab') === tab) {
@@ -65,7 +61,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Manejo de eventos de clic para el cambio de Rol
     rolButtons.forEach(btn => {
         btn.addEventListener('click', () => {
             const nuevoRol = btn.getAttribute('data-rol');
@@ -75,7 +70,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Manejo de eventos de clic para el cambio de Pestaña (Login/Register)
     tabButtons.forEach(btn => {
         btn.addEventListener('click', () => {
             const nuevaTab = btn.getAttribute('data-tab');
@@ -85,72 +79,33 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 3. Inicialización del Login/Registro al Cargar la Página
+    // Inicialización al cargar la página
     updateInterface(initialRol, initialTab);
     mostrarFormulario(initialRol, initialTab);
 
 
     // ===========================================
-    // 4. LÓGICA DE ENVÍO DE FORMULARIOS (Simulación de Redirección y Pago)
+    // 4. LÓGICA DE ENVÍO (Redirección adaptada)
     // ===========================================
     allForms.forEach(form => {
         form.addEventListener('submit', (e) => {
-            e.preventDefault(); // Evita la recarga (Envío real)
+            e.preventDefault(); 
             
-            // Obtener el rol actual para determinar la redirección
             const formRol = form.getAttribute('data-rol');
             const formTab = form.getAttribute('data-tab');
             
-            // Simulación de validación (debería ser un chequeo al backend)
-            console.log(`Simulando envío de ${formTab} para ${formRol}...`);
+            console.log(`Simulando envío de ${formTab} para ${formRol} en AgroConnect...`);
 
-            if (formRol === 'empresa' && formTab === 'register') {
-                // Flujo de Registro de Empresa -> Redirige al Pago
-                console.log("Registro de empresa exitoso. Redirigiendo a la pasarela de pago.");
+            if (formRol === 'proveedor') {
+                // Los proveedores son redirigidos a la suscripción del plan
+                console.log("Acceso de proveedor exitoso. Redirigiendo a pasarela de pago.");
                 window.location.href = 'pago_plan_pro.html';
 
-            } else if (formRol === 'empresa' && formTab === 'login') {
-                // Flujo de Login de Empresa (Asume que va a pagar/suscribirse al iniciar)
-                console.log("Login de empresa exitoso. Redirigiendo al Dashboard o Pasarela de Pago.");
-                window.location.href = 'pago_plan_pro.html'; // Redirección a pago para simular suscripción
-
             } else {
-                // Flujo por defecto (Estudiante: Login o Registro) -> Redirige a Ofertas
-                console.log("Acceso de estudiante exitoso. Redirigiendo a ofertas.html");
-                window.location.href = 'ofertas.html'; 
+                // Los productores son redirigidos al Mercado Agro
+                console.log("Acceso de productor exitoso. Redirigiendo a Mercado.html");
+                window.location.href = 'Mercado.html'; 
             }
         });
     });
-
-
-    // ===========================================
-    // 5. LÓGICA DE RECURSOS (Filtros Dinámicos)
-    // ===========================================
-    const categoriaBtns = document.querySelectorAll('.btn-categoria');
-    const recursosCards = document.querySelectorAll('.recurso-card');
-
-    function filtrarRecursos(filtro) {
-        recursosCards.forEach(card => {
-            const categoriaCard = card.getAttribute('data-category');
-            if (filtro === 'all' || categoriaCard === filtro) {
-                card.style.display = 'block';
-            } else {
-                card.style.display = 'none';
-            }
-        });
-    }
-
-    categoriaBtns.forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            e.preventDefault();
-            const filtro = btn.getAttribute('data-category');
-            categoriaBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            filtrarRecursos(filtro);
-        });
-    });
-
-    if (recursosCards.length > 0) {
-        filtrarRecursos('all'); 
-    }
 });

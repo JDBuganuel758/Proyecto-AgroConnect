@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercado AgroConnect | Insumos, Maquinaria y Tecnología</title>
+    <meta name="description" content="Explora el mercado líder en soluciones agrícolas. Filtra por categoría de cultivo, tipo de tecnología y ubicación para potenciar tu campo en AgroConnect.">
+    <link rel="stylesheet" href="style1.css"> 
+    <link rel="stylesheet" href="style5.css"> 
+</head>
+<body>
+    <header class="header">
+        <a href="index.html" class="header-logo">AgroConnect</a> 
+        <nav class="header-menu" aria-label="Navegación principal"> 
+            <a class="header-menu-link" href="mercado.html"> Mercado Agro</a>
+            <a class="header-menu-link" href="productores.html"> Para Productores</a>
+            <a class="header-menu-link" href="recursos.html"> Centro de Innovación</a>
+            <a class="header-menu-link" href="colaboradores.html"> Equipo</a> 
+            <a class="header-menu-link cta-login" href="login.html"> Acceder / Registrarse</a>
+        </nav>
+    </header>
+
+    <main class="ofertas-main"> 
+        
+        <aside class="filtro-sidebar">
+            <div class="filtro-card">
+                <h2>🔍 Filtrar Mercado</h2>
+                
+                <form class="busqueda-form">
+                    <input type="text" placeholder="Semillas, drones, tractores..." class="input-busqueda">
+                    <button type="submit" class="btn-buscar">Buscar</button>
+                </form>
+                
+                <div class="filtro-grupo">
+                    <h3>Categoría</h3>
+                    <label><input type="checkbox" name="tipo" value="tecnologia"> AgTech (Drones/Sensores)</label>
+                    <label><input type="checkbox" name="tipo" value="maquinaria"> Maquinaria Pesada</label>
+                    <label><input type="checkbox" name="tipo" value="insumos"> Insumos y Semillas</label>
+                    <label><input type="checkbox" name="tipo" value="asesoria"> Asesoría Técnica</label>
+                </div>
+
+                <div class="filtro-grupo">
+                    <h3>Tipo de Cultivo</h3>
+                    <select class="input-select">
+                        <option value="">Todos los cultivos</option>
+                        <option value="cereales">Cereales y Granos</option>
+                        <option value="frutales">Frutales y Cítricos</option>
+                        <option value="hortalizas">Hortalizas</option>
+                        <option value="agroindustrial">Cultivos Agroindustriales</option>
+                    </select>
+                </div>
+
+                <div class="filtro-grupo">
+                    <h3>Región / Ubicación</h3>
+                    <input type="text" placeholder="Departamento o Provincia" class="input-select">
+                </div>
+
+                <button class="btn-limpiar">Limpiar Filtros</button>
+            </div>
+        </aside>
+
+        <section class="resultados-listado">
+            <h1 class="resultados-titulo">Soluciones Destacadas para el Campo</h1>
+            <p class="resultados-conteo">Mostrando 1-10 de 150 soluciones encontradas.</p>
+            
+            <article class="oferta-card">
+                <div class="oferta-header">
+                    <h2 class="oferta-titulo">Sistema de Riego Automatizado con Sensores de Humedad</h2>
+                    <span class="oferta-tipo">AgTech</span>
+                </div>
+                <p class="oferta-empresa">Soluciones Hídricas Pro</p>
+                <p class="oferta-ubicacion">Ica, Perú (Instalación disponible)</p>
+                <p class="oferta-resumen">Optimiza el uso del agua hasta en un 40%. Incluye kit de 4 sensores, panel solar y app móvil para monitoreo en tiempo real desde tu celular.</p>
+                <div class="oferta-footer">
+                    <a href="#" class="btn-ver-detalle">Ver Catálogo</a>
+                    <span class="oferta-fecha">Disponible hoy</span>
+                </div>
+            </article>
+
+            <article class="oferta-card">
+                <div class="oferta-header">
+                    <h2 class="oferta-titulo">Fertilizante Orgánico de Liberación Prolongada</h2>
+                    <span class="oferta-tipo">Insumos</span>
+                </div>
+                <p class="oferta-empresa">BioCampo S.A.</p>
+                <p class="oferta-ubicacion">Envíos a todo el país</p>
+                <p class="oferta-resumen">Ideal para cultivos frutales. Mejora la estructura del suelo y aumenta la resistencia a plagas de manera natural y sostenible.</p>
+                <div class="oferta-footer">
+                    <a href="#" class="btn-ver-detalle">Ver Detalle</a>
+                    <span class="oferta-fecha">Actualizado ayer</span>
+                </div>
+            </article>
+
+            <div class="paginacion">
+                <a href="#">Anterior</a>
+                <a href="#" class="active">1</a>
+                <a href="#">2</a>
+                <a href="#">3</a>
+                <a href="#">Siguiente</a>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="footer"> 
+        <p>© 2026 AgroConnect. Todos los derechos reservados.</p>
+        <p><a href="terminos.html">Términos y Condiciones</a> | <a href="privacidad.html">Política de Privacidad</a></p>
+    </footer>
+    <script src="mercado-filtros.js"></script>
+</body>
+</html>

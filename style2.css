@@ -1,174 +1,171 @@
 /* ================================================= */
 /* ESTILOS ESPECÍFICOS PARA LOGIN Y REGISTRO (style2.css) */
-/* Este archivo ASUME que style1.css (con variables y body flex) ya fue cargado */
+/* Adaptado para la identidad de AgroConnect 🌿      */
 /* ================================================= */
 
 /* 1. LAYOUT PRINCIPAL DE LOGIN (Centrado) */
-.login-main {
-    flex-grow: 1; /* Permite que ocupe todo el espacio restante verticalmente */
-    display: flex; 
-    justify-content: center; /* Centrado horizontal */
-    align-items: center; /* Centrado vertical */
-    padding: 2rem 5%;
+.login-body {
+    /* Un suave degradado que evoca el campo al amanecer */
+    background: linear-gradient(135deg, #F9FBF9 0%, #E0E4DC 100%);
 }
 
-/* 2. ESTILO DE LA TARJETA BLANCA Y CONTENEDOR */
+.login-main {
+    flex-grow: 1; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    padding: 3rem 5%;
+}
+
+/* 2. ESTILO DE LA TARJETA Y CONTENEDOR */
 .login-container {
     width: 100%;
-    max-width: 450px; 
-    background-color: var(--color-fondo-base); /* Fondo blanco */
-    border-radius: 0.75rem;
-    padding: 2.5rem;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    max-width: 480px; 
+    background-color: var(--color-fondo-base); 
+    border-radius: 1.5rem; /* Bordes más orgánicos */
+    padding: 3rem;
+    box-shadow: 0 10px 25px rgba(75, 99, 50, 0.1); /* Sombra con matiz verde */
     border: 1px solid var(--color-borde-suave);
 }
 
 /* 3. VISIBILIDAD Y ESTILO DE FORMULARIOS */
 .login-form {
-    display: none; /* CLAVE: Oculta todos por defecto */
+    display: none; 
     flex-direction: column;
-    gap: 1rem;
+    gap: 1.2rem;
 }
 .login-form.active {
-    display: flex; /* CLAVE: Muestra el formulario activo */
+    display: flex; 
 }
 
 /* 4. ESTILOS DE TÍTULOS Y SUBTÍTULOS */
 .registro-titulo {
     font-family: var(--fuente-krona);
-    font-size: 1.5rem;
-    color: var(--color-principal-marca);
+    font-size: 1.6rem;
+    color: var(--color-principal-marca); /* Verde Oliva */
     text-align: center;
     margin-bottom: 0.5rem;
 }
 .registro-subtitulo {
-    font-size: 1rem;
-    color: #666;
+    font-size: 0.95rem;
+    color: #555;
     text-align: center;
     margin-bottom: 2rem;
+    line-height: 1.4;
 }
 
-/* 5. ESTILO DE INPUTS Y SELECTORES (Ancho completo) */
+/* 5. ESTILO DE INPUTS Y SELECTORES */
 .login-form input, 
 .login-form select {
-    width: 100%; /* CLAVE: Ocupa todo el ancho */
+    width: 100%; 
     box-sizing: border-box; 
-    padding: 0.8rem;
-    border: 1px solid var(--color-borde-suave);
-    border-radius: 0.3rem;
+    padding: 1rem;
+    border: 1px solid #D1D5DB;
+    border-radius: 0.75rem;
     font-size: 1rem;
-    color: var(--color-texto-oscuro);
-    background-color: var(--color-fondo-base);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.login-form input:focus {
+    outline: none;
+    border-color: var(--color-detalle-hoja);
+    box-shadow: 0 0 0 3px rgba(130, 181, 65, 0.15);
 }
 
 /* 6. ESTILOS DE BOTONES DE ROL Y PESTAÑA (Tabs) */
 .login-rol-selector {
     display: flex; 
     justify-content: center; 
-    margin-bottom: 1.5rem; 
-    border: 1px solid var(--color-borde-suave);
-    border-radius: 2rem; 
-    overflow: hidden;
+    margin-bottom: 2rem; 
+    background-color: #F3F4F1;
+    border-radius: 3rem; 
+    padding: 0.4rem;
 }
+
 .login-tabs {
     display: flex; 
     justify-content: center; 
-    margin-bottom: 1.5rem; 
-    border-bottom: 1px solid var(--color-borde-suave);
+    margin-bottom: 2rem; 
+    border-bottom: 2px solid #EEE;
 }
+
 .btn-rol, .btn-tab {
     flex: 1; 
     background: none; 
     border: none; 
-    padding: 0.7rem; 
+    padding: 0.8rem; 
     cursor: pointer;
     font-size: 0.95rem; 
-    font-weight: 600; 
-    color: var(--color-texto-oscuro);
+    font-weight: 700; 
+    color: #666;
     transition: all 0.3s ease;
 }
+
 .btn-rol.active {
     background-color: var(--color-principal-marca); 
     color: var(--color-texto-claro);
-    border: 1px solid var(--color-principal-marca);
+    border-radius: 2.5rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
+
 .btn-tab.active {
-    color: var(--color-accion-linkedin); 
-    border-bottom: 2px solid var(--color-accion-linkedin);
-    margin-bottom: -1px;
+    color: var(--color-accion-agro); /* Azul Tecnológico */
+    border-bottom: 3px solid var(--color-accion-agro);
+    margin-bottom: -2px;
 }
 
 /* 7. OTROS ESTILOS DEL FORMULARIO */
 
-.btn-submit { /* Botón principal de submit */
-    padding: 0.8rem;
-    border-radius: 2rem;
-    font-weight: 700;
-    margin-top: 0.5rem;
+.btn-submit { 
+    padding: 1rem;
+    border-radius: 3rem;
+    font-weight: 800;
+    margin-top: 1rem;
     cursor: pointer;
-    width: 100%;
+    border: none;
+    background-color: var(--color-detalle-hoja); /* Verde Vibrante */
+    color: white;
+    font-size: 1.1rem;
+    transition: transform 0.2s, background-color 0.3s;
 }
+
+.btn-submit:hover {
+    background-color: var(--color-principal-marca);
+    transform: translateY(-2px);
+}
+
 .link-forgot-password {
     text-align: center;
     font-size: 0.9rem;
-    color: var(--color-accion-linkedin);
-    text-decoration: none;
-    margin-top: 0.5rem;
+    color: var(--color-accion-agro);
+    font-weight: 600;
+    margin-top: 0.8rem;
     display: block;
 }
-.link-forgot-password:hover {
-    text-decoration: underline;
-}
-.social-login {
-    display: flex;
-    gap: 1rem;
-}
+
 .btn-social {
     flex: 1;
-    padding: 0.8rem;
-    border: 1px solid var(--color-borde-suave);
-    border-radius: 0.5rem;
-    background-color: var(--color-fondo-base);
-    color: var(--color-texto-oscuro);
-    font-size: 0.95rem;
-    font-weight: 500;
+    padding: 0.9rem;
+    border: 1px solid #DDD;
+    border-radius: 0.75rem;
+    background-color: white;
+    font-weight: 600;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
     cursor: pointer;
-    transition: background-color 0.3s ease;
-}
-.btn-social:hover {
-    background-color: var(--color-fondo-alternativo);
-}
-.terms-text {
-    font-size: 0.85rem;
-    color: var(--color-texto-gris);
-    text-align: center;
-    margin-top: 1.5rem;
 }
 
-/* Reglas opcionales de Responsividad para Login */
+.btn-social:hover {
+    background-color: #F9FAFB;
+    border-color: #BBB;
+}
+
+/* Responsividad */
 @media (max-width: 600px) {
     .login-container {
-        padding: 1.5rem;
-        border-radius: 0; 
-        box-shadow: none; 
-        border: none;
-    }
-    .login-rol-selector {
-        flex-direction: column;
-        gap: 0.5rem;
-        margin-bottom: 1.5rem;
-    }
-    .btn-rol {
-        width: 100%;
-        border: 1px solid var(--color-borde-suave);
-    }
-    .login-tabs {
-        flex-direction: column;
-        gap: 0.5rem;
-        margin-bottom: 1.5rem;
-    }
-    .btn-tab {
-        width: 100%;
-        border-radius: 0.5rem;
+        padding: 2rem 1.5rem;
+        border-radius: 1rem;
     }
 }

@@ -1,32 +1,33 @@
 /* ================================================= */
-/* 1. LAYOUT PRINCIPAL DE OFERTAS (Dos Columnas) 🚀 */
+/* 1. LAYOUT PRINCIPAL DE MERCADO (Dos Columnas) 🌿 */
 /* ================================================= */
 .ofertas-main {
     display: flex;
     justify-content: center;
     gap: 1.5rem;
     padding: 2rem 10%;
-    max-width: 1400px; /* Ancho máximo para la vista de escritorio */
+    max-width: 1400px; 
     margin: 0 auto;
 }
 
 /* ================================================= */
-/* 2. COLUMNA 1: Sidebar de Filtros (sticky) 🔍       */
+/* 2. COLUMNA 1: Sidebar de Filtros (sticky) 🔍      */
 /* ================================================= */
 .filtro-sidebar {
     width: 25%;
     min-width: 250px;
-    position: sticky; /* Permite que los filtros permanezcan visibles al hacer scroll */
+    position: sticky; 
     top: 20px;
     align-self: flex-start;
 }
 
 .filtro-card {
-    background-color: var(--color-fondo-base); /* Fondo blanco */
+    background-color: var(--color-fondo-base);
     padding: 1.5rem;
     border-radius: 0.5rem;
-    border: 1px solid var(--color-borde-destaque); /* Borde Amarillo Dorado (para destacar la herramienta) */
-    box-shadow: 0 0 0 1px rgba(0,0,0,.05);
+    /* Usamos el verde hoja para destacar la herramienta de filtrado */
+    border: 1px solid var(--color-detalle-hoja); 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
@@ -35,7 +36,7 @@
 .filtro-card h2 {
     font-size: 1.5rem;
     color: var(--color-principal-marca);
-    border-bottom: 1px solid var(--color-borde-suave);
+    border-bottom: 2px solid var(--color-fondo-alternativo);
     padding-bottom: 0.5rem;
     margin-bottom: 0.5rem;
 }
@@ -48,12 +49,13 @@
     border-radius: 0.3rem;
     font-size: 1rem;
     margin-bottom: 0.5rem;
+    background-color: #FAFAF9;
 }
 
 .btn-buscar {
     width: 100%;
     padding: 0.6rem;
-    background-color: var(--color-accion-linkedin);
+    background-color: var(--color-accion-agro); /* Azul tecnológico */
     color: var(--color-texto-claro);
     border: none;
     border-radius: 0.3rem;
@@ -61,8 +63,9 @@
     font-weight: 600;
     transition: background-color 0.3s;
 }
+
 .btn-buscar:hover {
-    background-color: #005f99;
+    background-color: var(--color-principal-marca); /* Cambia al verde oscuro */
 }
 
 .filtro-grupo h3 {
@@ -75,22 +78,23 @@
 .btn-limpiar {
     background: none;
     border: none;
-    color: var(--color-accion-linkedin);
+    color: var(--color-accion-agro);
     cursor: pointer;
     text-align: left;
     padding: 0;
     font-size: 0.9rem;
     margin-top: 0.5rem;
+    font-weight: 500;
 }
 
 /* ================================================= */
-/* 3. COLUMNA 2: Listado de Resultados 💼            */
+/* 3. COLUMNA 2: Listado de Resultados 🌾            */
 /* ================================================= */
 .resultados-listado {
     width: 75%; 
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 1.2rem;
 }
 
 .resultados-titulo {
@@ -103,26 +107,26 @@
 .resultados-conteo {
     color: var(--color-texto-oscuro);
     font-size: 1rem;
-    border-bottom: 1px solid var(--color-borde-suave);
+    border-bottom: 2px solid var(--color-detalle-hoja);
     padding-bottom: 1rem;
     margin-bottom: 1rem;
     font-weight: 500;
 }
 
-/* Estilo de la Tarjeta de Oferta (Artículo) */
+/* Estilo de la Tarjeta de Oferta/Producto */
 .oferta-card {
     background-color: var(--color-fondo-base);
     padding: 1.5rem;
-    border-radius: 0.5rem;
-    border: 1px solid var(--color-borde-suave); /* Borde suave por defecto */
-    box-shadow: 0 0 0 1px rgba(0,0,0,.05);
-    transition: box-shadow 0.3s ease, border-color 0.3s;
+    border-radius: 0.8rem;
+    border: 1px solid var(--color-borde-suave);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    transition: all 0.3s ease;
 }
 
 .oferta-card:hover {
-    /* Resalta con el borde de la marca al hacer hover */
-    border-color: var(--color-principal-marca); 
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+    border-color: var(--color-detalle-hoja); 
+    box-shadow: 0 8px 15px rgba(0,0,0,0.08); 
+    transform: translateY(-2px);
     cursor: pointer;
 }
 
@@ -134,7 +138,7 @@
 }
 
 .oferta-titulo {
-    font-size: 1.25rem;
+    font-size: 1.3rem;
     color: var(--color-principal-marca);
     font-weight: 700;
 }
@@ -142,20 +146,27 @@
 .oferta-tipo {
     font-size: 0.85rem;
     background-color: var(--color-fondo-alternativo);
-    color: var(--color-principal-marca); /* Tipo de oferta en color de marca */
-    padding: 0.3rem 0.6rem;
+    color: var(--color-detalle-hoja); /* Verde hoja para el tag */
+    padding: 0.3rem 0.8rem;
     border-radius: 2rem;
-    font-weight: 600;
+    font-weight: 700;
+    border: 1px solid var(--color-detalle-hoja);
 }
 
-.oferta-empresa, .oferta-ubicacion {
+.oferta-empresa {
+    font-weight: 600;
+    color: var(--color-accion-agro);
+}
+
+.oferta-ubicacion {
     font-size: 0.95rem;
-    color: #666;
+    color: #7A8570; /* Gris verdoso */
     margin-bottom: 0.3rem;
 }
 
 .oferta-resumen {
     font-size: 1rem;
+    line-height: 1.6;
     margin: 1rem 0;
 }
 
@@ -164,26 +175,27 @@
     justify-content: space-between;
     align-items: center;
     border-top: 1px dashed var(--color-borde-suave);
-    padding-top: 0.8rem;
+    padding-top: 1rem;
 }
 
 .btn-ver-detalle {
-    background-color: var(--color-accion-linkedin);
+    background-color: var(--color-principal-marca);
     color: var(--color-texto-claro);
-    padding: 0.5rem 1rem;
+    padding: 0.6rem 1.2rem;
     border-radius: 2rem;
     font-weight: 600;
     font-size: 0.9rem;
-    transition: opacity 0.3s;
+    transition: background-color 0.3s;
 }
 
 .btn-ver-detalle:hover {
-    opacity: 0.9;
+    background-color: var(--color-detalle-hoja);
 }
 
 .oferta-fecha {
     font-size: 0.85rem;
-    color: #999;
+    color: #A1A99B;
+    font-style: italic;
 }
 
 /* Paginación */
@@ -195,19 +207,19 @@
 }
 
 .paginacion a {
-    color: var(--color-accion-linkedin);
+    color: var(--color-principal-marca);
     padding: 0.5rem 1rem;
     border: 1px solid var(--color-borde-suave);
     border-radius: 0.3rem;
-    transition: background-color 0.3s;
+    background-color: var(--color-fondo-base);
+    font-weight: 500;
 }
 
 .paginacion a.active, .paginacion a:hover {
-    background-color: var(--color-accion-linkedin);
+    background-color: var(--color-detalle-hoja);
     color: var(--color-texto-claro);
-    border-color: var(--color-accion-linkedin);
+    border-color: var(--color-detalle-hoja);
 }
-
 
 /* ================================================= */
 /* 4. RESPONSIVIDAD (Media Queries)                  */
@@ -220,6 +232,7 @@
     .filtro-sidebar {
         width: 100%; 
         position: static; 
+        margin-bottom: 2rem;
     }
     .resultados-listado {
         width: 100%;
